@@ -76,13 +76,14 @@ The production extension entry point is bundled to `dist/extension.js` with esbu
 
 Useful scripts:
 
-- `npm run bundle` - bundle `src/extension.ts` and its modules into `dist/extension.js`, externalizing only `vscode`.
-- `npm run typecheck` - run TypeScript checking without emitting files.
-- `npm run lint` - run ESLint over source, tests, and build scripts.
-- `npm run unit` - run Vitest unit tests with coverage thresholds above 85% for lines, statements, functions, and branches.
-- `npm run e2e` - run VS Code extension-host tests for save-on-format, disabled setting, command formatting, unsupported files, invalid syntax, and oversized files.
-- `npm run package:validate` - compile and list the VSIX/npm package contents.
-- `npm test` - run lint, unit coverage, e2e, and package validation.
+- `pnpm run bundle` - bundle `src/extension.ts` and its modules into `dist/extension.js`, externalizing only `vscode`.
+- `pnpm run typecheck` - run TypeScript checking without emitting files.
+- `pnpm run lint` - run ESLint over source, tests, and build scripts.
+- `pnpm run unit` - run Vitest unit tests with coverage thresholds above 85% for lines, statements, functions, and branches.
+- `pnpm run e2e` - run VS Code extension-host tests for save-on-format, disabled setting, command formatting, unsupported files, invalid syntax, and oversized files.
+- `pnpm run package:vsix` - compile and build `fast-unminify-formatter-0.1.0.vsix`.
+- `pnpm run package:validate` - build the VSIX and verify the npm package contents.
+- `pnpm test` - run lint, unit coverage, e2e, and package validation.
 
 ## Notes
 
