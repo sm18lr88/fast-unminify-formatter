@@ -13,5 +13,15 @@
     "noEmit": true
   },
   "include": ["src/**/*.ts", "test/unit/**/*.ts", "scripts/**/*.mjs", "vitest.config.ts", "eslint.config.mjs"],
-  "exclude": ["dist", "out", "node_modules", "unminify", "unpkg.com"]
+  "exclude": [
+    ".codegraph",
+    ".sisyphus",
+    ".vscode-test",
+    "coverage",
+    "dist",
+    "node_modules",
+    "out",
+    "unminify",
+    "unpkg.com"
+  ]
 }

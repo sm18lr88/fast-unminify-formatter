@@ -3,7 +3,19 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: ["dist/**", "out/**", "coverage/**", "node_modules/**", "unminify/**", "unpkg.com/**", "*.vsix"]
+    ignores: [
+      ".codegraph/**",
+      ".sisyphus/**",
+      ".vscode-test/**",
+      "coverage/**",
+      "dist/**",
+      "node_modules/**",
+      "out/**",
+      "unminify/**",
+      "unpkg.com/**",
+      "*.tgz",
+      "*.vsix"
+    ]
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
