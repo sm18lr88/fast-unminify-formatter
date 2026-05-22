@@ -1,0 +1,121 @@
+{
+  "name": "fast-unminify-formatter",
+  "displayName": "Fast Unminify Formatter",
+  "description": "Automatically pretty-print minified JavaScript, CSS, HTML, XML, and JSON files on save.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.92.0"
+  },
+  "categories": [
+    "Formatters"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "unminify.formatDocument",
+        "title": "Fast Unminify: Format Document"
+      }
+    ],
+    "configuration": {
+      "title": "Unminify",
+      "properties": {
+        "unminify.autoUnminifyOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically unminify supported files before saving."
+        },
+        "unminify.formatterBackend": {
+          "type": "string",
+          "default": "dprint",
+          "enum": [
+            "dprint",
+            "prettier",
+            "prettierFallback"
+          ],
+          "enumDescriptions": [
+            "Use embedded dprint WASM plugins for the fastest formatting path.",
+            "Use Prettier for all supported languages.",
+            "Try dprint first, then fall back to Prettier if dprint cannot format the document."
+          ],
+          "description": "Formatter backend used by Unminify. dprint is fastest for large files."
+        },
+        "unminify.printWidth": {
+          "type": "number",
+          "default": 120,
+          "minimum": 20,
+          "description": "Maximum line width used when unminifying files."
+        },
+        "unminify.maxFileSizeKb": {
+          "type": "number",
+          "default": 1024,
+          "minimum": 1,
+          "description": "Maximum supported file size, in KB, for automatic or manual unminifying."
+        },
+        "unminify.supportedUriSchemes": {
+          "type": "array",
+          "default": [
+            "file",
+            "untitled"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "URI schemes that Unminify may format. Defaults to local and untitled documents."
+        },
+        "unminify.logFormatTimings": {
+          "type": "boolean",
+          "default": false,
+          "description": "Log formatter timing details to the Unminify output channel. Useful when profiling large files."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "bundle": "node scripts/build.mjs",
+    "compile": "npm run typecheck && npm run bundle && npm run e2e:compile",
+    "e2e": "npm run compile && node out/test/e2e/run.js",
+    "e2e:compile": "tsc -p test/e2e/tsconfig.json",
+    "lint": "eslint src test scripts vitest.config.ts eslint.config.mjs",
+    "package:validate": "npm run compile && vsce ls --tree --no-dependencies && npm pack --dry-run",
+    "test": "npm run lint && npm run unit && npm run e2e && npm run package:validate",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "unit": "vitest run --coverage",
+    "vscode:prepublish": "npm run compile"
+  },
+  "dependencies": {
+    "@dprint/formatter": "^0.5.1",
+    "@dprint/json": "^0.21.3",
+    "@dprint/typescript": "^0.96.1",
+    "@prettier/plugin-xml": "^3.4.2",
+    "dprint-plugin-malva": "^0.15.3",
+    "dprint-plugin-markup": "^0.27.1",
+    "prettier": "^3.8.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.10.1",
+    "@types/vscode": "^1.92.0",
+    "@vitest/coverage-v8": "^4.1.7",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.9.1",
+    "esbuild": "^0.28.0",
+    "eslint": "^9.39.2",
+    "mocha": "^11.7.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.59.4",
+    "vitest": "^4.1.7"
+  }
+}
