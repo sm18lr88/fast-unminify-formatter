@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+out/
+coverage/
+*.vsix
+*.tgz
+
+# VS Code test runtime
+.vscode-test/
+
+# Local/editor files
+.vscode/
+!.vscode/extensions.json
+*.log
+
+# Agent/tool caches
+.codegraph/
+.sisyphus/
+
+# OS files
+.DS_Store
+Thumbs.db
