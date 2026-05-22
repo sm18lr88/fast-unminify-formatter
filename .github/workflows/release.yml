@@ -1,0 +1,71 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  release:
+    types:
+      - published
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish, for example v0.1.0
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish-vsix:
+    name: Build and attach VSIX
+    runs-on: windows-latest
+
+    steps:
+      - name: Resolve release tag
+        id: release_tag
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "release" ]; then
+            echo "tag=${{ github.event.release.tag_name }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.release_tag.outputs.tag }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run validation suite
+        run: npm test
+
+      - name: Package VSIX
+        shell: bash
+        run: npx vsce package --no-dependencies --out "fast-unminify-formatter-${{ steps.release_tag.outputs.tag }}.vsix"
+
+      - name: Attach VSIX to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.release_tag.outputs.tag }}
+          name: Fast Unminify Formatter ${{ steps.release_tag.outputs.tag }}
+          body: |
+            Fast Unminify Formatter ${{ steps.release_tag.outputs.tag }}
+
+            - Builds a production VSIX from the tagged source.
+            - Runs lint, unit coverage, VS Code e2e tests, and package validation before publishing.
+            - Includes the optimized dprint WASM backend with Prettier compatibility fallback.
+          files: fast-unminify-formatter-${{ steps.release_tag.outputs.tag }}.vsix
+          fail_on_unmatched_files: true
