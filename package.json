@@ -5,6 +5,7 @@
   "version": "0.1.0",
   "publisher": "local",
   "license": "MIT",
+  "packageManager": "pnpm@11.2.2",
   "engines": {
     "vscode": "^1.92.0"
   },
@@ -84,15 +85,16 @@
   },
   "scripts": {
     "bundle": "node scripts/build.mjs",
-    "compile": "npm run typecheck && npm run bundle && npm run e2e:compile",
-    "e2e": "npm run compile && node out/test/e2e/run.js",
+    "compile": "pnpm run typecheck && pnpm run bundle && pnpm run e2e:compile",
+    "e2e": "pnpm run compile && node out/test/e2e/run.js",
     "e2e:compile": "tsc -p test/e2e/tsconfig.json",
     "lint": "eslint src test scripts vitest.config.ts eslint.config.mjs",
-    "package:validate": "npm run compile && vsce ls --tree --no-dependencies && npm pack --dry-run",
-    "test": "npm run lint && npm run unit && npm run e2e && npm run package:validate",
+    "package:validate": "pnpm run package:vsix && pnpm pack --dry-run",
+    "package:vsix": "pnpm run compile && node scripts/package-vsix.mjs",
+    "test": "pnpm run lint && pnpm run unit && pnpm run e2e && pnpm run package:validate",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "unit": "vitest run --coverage",
-    "vscode:prepublish": "npm run compile"
+    "vscode:prepublish": "pnpm run compile"
   },
   "dependencies": {
     "@dprint/formatter": "^0.5.1",
@@ -104,17 +106,16 @@
     "prettier": "^3.8.3"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.2",
+    "@eslint/js": "^10.0.1",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^24.10.1",
+    "@types/node": "^25.9.1",
     "@types/vscode": "^1.92.0",
     "@vitest/coverage-v8": "^4.1.7",
     "@vscode/test-electron": "^2.5.2",
-    "@vscode/vsce": "^3.9.1",
     "esbuild": "^0.28.0",
-    "eslint": "^9.39.2",
+    "eslint": "^10.4.0",
     "mocha": "^11.7.5",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
     "typescript-eslint": "^8.59.4",
     "vitest": "^4.1.7"
   }
