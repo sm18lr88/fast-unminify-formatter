@@ -1,5 +1,8 @@
 # Fast Unminify Formatter
 
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/24ac0065-c2ee-49c7-8175-2e663864c017" />
+
+
 Visual Studio Code extension that automatically pretty-prints minified JavaScript, CSS, HTML, XML, and JSON files.
 
 The default backend is embedded Rust-based dprint WASM for faster performance. Prettier remains available as an explicit compatibility fallback. If parsing fails, the document is left unchanged and the failure is written to the `Unminify` output channel.
