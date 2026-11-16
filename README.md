@@ -5,7 +5,7 @@
 
 Visual Studio Code extension that automatically pretty-prints minified JavaScript, CSS, HTML, XML, and JSON files.
 
-The default backend is embedded Rust-based dprint WASM for faster performance. Prettier remains available as an explicit compatibility fallback. If parsing fails, the document is left unchanged and the failure is written to the `Unminify` output channel.
+The default backend is embedded Rust-based dprint WASM, which is faster. Prettier remains available as an explicit compatibility fallback. If parsing fails, the document is left unchanged and the failure is written to the `Unminify` output channel.
 
 ## Supported Languages
 
@@ -33,7 +33,7 @@ You can also adjust the print width:
 }
 ```
 
-The fastest backend is enabled by default:
+The fastest backend, dprint, is enabled by default:
 
 ```json
 {
@@ -43,7 +43,7 @@ The fastest backend is enabled by default:
 
 Use `"prettier"` for compatibility, or `"prettierFallback"` to try dprint first and fall back to Prettier when dprint cannot format a document.
 
-Large files are skipped by default above 1024 KB. Change the guardrail with:
+Files above 1024 KB are skipped by default. To change that limit:
 
 ```json
 {
@@ -51,7 +51,7 @@ Large files are skipped by default above 1024 KB. Change the guardrail with:
 }
 ```
 
-Only `file` and `untitled` documents are formatted by default. Advanced users can adjust the allowed URI schemes:
+By default, only `file` and `untitled` documents are formatted. Advanced users can change the allowed URI schemes:
 
 ```json
 {
@@ -69,13 +69,13 @@ Enable timing logs when profiling large files:
 
 ## Manual Formatting
 
-Run `Fast Unminify: Format Document` from the Command Palette to format the active file without relying on save.
+To format the active file without saving, run `Fast Unminify: Format Document` from the Command Palette.
 
-Manual formatting uses the same language, URI scheme, file size, and parse-safety guardrails as save-on-format. The `unminify.autoUnminifyOnSave` setting only controls the save hook.
+Manual formatting applies the same guardrails as save-on-format: language, URI scheme, file size, and parse safety. The `unminify.autoUnminifyOnSave` setting only controls the save hook.
 
 ## Development
 
-The production extension entry point is bundled to `dist/extension.js` with esbuild. dprint WASM plugins are copied to `dist/plugins`. The package uses a strict `files` whitelist so tests, generated VSIX files, local tool caches, and `node_modules` are not shipped.
+The production extension entry point is bundled to `dist/extension.js` with esbuild. dprint WASM plugins are copied to `dist/plugins`. The package uses a strict `files` whitelist, so tests, generated VSIX files, local tool caches, and `node_modules` are not shipped.
 
 Useful scripts:
 
@@ -90,6 +90,6 @@ Useful scripts:
 
 ## Notes
 
-This extension makes minified code readable by parsing and reprinting it. It cannot restore removed comments, original variable names, or source structure that was lost during minification.
+The extension makes minified code readable by parsing and reprinting it. It cannot restore removed comments, original variable names, or source structure that was lost during minification.
 
-The optimized default is dprint; Prettier is retained only as a compatibility backend.
+The optimized default is dprint. Prettier is retained only as a compatibility backend.
